@@ -5,8 +5,9 @@
 ### [.NET](dotnet)
 - [`dotnet`](dotnet-cli)
 - [NuGet](NuGet)
-### [GUI frameworks](GUI)
+### [GUI](GUI)
 - [ UWP ](UWP)
+- [XAML](XAML)
 ### [ XAML ](XAML)
 - [Grid](Grid)<sup>[?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid?view=netcore-3.1)</sup>
   - [ColumnSpan](Grid#columnspan)<sup>[?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid.columnspan?view=netcore-3.1)</sup>
