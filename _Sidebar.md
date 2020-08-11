@@ -4,6 +4,7 @@
 - [System.Threading.Tasks](System.Threading.Tasks)
 ### [.NET](dotnet)
 - [`dotnet`](dotnet-cli)
+- [NuGet](NuGet)
 ### [GUI frameworks](GUI)
 - [ UWP ](UWP)
 ### [ XAML ](XAML)
