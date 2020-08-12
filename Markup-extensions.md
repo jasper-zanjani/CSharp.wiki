@@ -1,4 +1,4 @@
-**Markup extensions** are placed between curly braces `{` and `}` and create a reference to a [ **ResourceDictionary** ](https://docs.microsoft.com/en-us/uwp/api/Windows.UI.Xaml.ResourceDictionary?view=winrt-19041).
+**Markup extensions** are placed between curly braces `{` and `}` and create a reference to a [ **ResourceDictionary** ](Resource-dictionaries).
 The most common markup extensions are:
 - `Binding` for data binding expressions
 - `StaticResource` and `DynamicResource`
