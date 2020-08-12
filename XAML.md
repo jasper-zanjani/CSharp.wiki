@@ -27,31 +27,6 @@ The Visual Studio XAML parser will intelligently fill in **default properties**.
   </Button.Content>
 </Button>
 ```
-**Markup extensions** are placed between curly braces `{` and `}` and create a reference to a [ **ResourceDictionary** ](https://docs.microsoft.com/en-us/uwp/api/Windows.UI.Xaml.ResourceDictionary?view=winrt-19041).
-The most common markup extensions are:
-- `Binding` for data binding expressions
-- `StaticResource` and `DynamicResource`
-- `ThemeResource` for UWP
-```xaml
-<Page
-  ...
-  Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-```
-In this example, `StaticResource` returns a reference to a style that was previously instantiated as a keyed resource in a resource dictionary.
-```xaml
-<Page.Resources>
-  <SolidColorBrush x:Key="MyBrush" Color="Gold"/>
-  <Style TargetType="Border" x:Key="PageBackground">
-    <Setter Property="Background" Value="Blue"/>
-  </Style>
-
-</Page.Resources>
-<StackPanel>
-  <Border Style="{StaticResource PageBackground}">
-
-  </Border>
-</StackPanel>
-```
 **Type converters** can convert string representations of attribute values to property elements.
 For example, a type converter is what is used with the XAML declaration `HorizontalAlignment="Left"`, which is mapped to a specified enumeration within the **Windows.UI.XAML** namespace.
 :point_right: [TypeConverters and XAML](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/typeconverters-and-xaml)
@@ -109,3 +84,44 @@ namespace Project
 ...
 </Page>
 ```
+
+#### StackPanel
+StackPanels can have an `Orientation` attribute set to `Horizontal` or `Vertical`, which allows child elements to be arrayed intuitively.
+
+#### RelativePanel
+Supports several attached properties that allow elements to be aligned with siblings or with the panel itself.
+These 
+- **Panel alignment relations** like `AlignLeftWithPanel`, `AlignTopWithPanel`, `AlignRightWithPanel`, `AlignBottomWithPanel`,  align controls to the border of the RelativePanel containing them.
+- **Sibling alignment relationships** like `AlignLeftWith`, `AlignTopWith`, `AlignVerticalCenterWith` etc. specify the name of a sibling control to provide alignment.
+- **Sibling positional relations** like `LeftOf`, `Above`, `RightOf`, and `Below` also specify a sibling control.
+
+#### SplitView
+SplitView can be used to implement hamburger-style navigation.
+SplitView has two attributes into which controls can be placed, `Pane` and `Content`. Pane is not displayed by default.
+However, by setting the SplitView instance's `IsPaneOpen` attribute to True it can be displayed.
+
+The `DisplayMode` attribute controls how the Pane interacts with Content with opened:
+- **`Overlay`**: Pane covers up Content
+- **`Inline`**: Pane pushes Content to the right.
+- **`CompactInline`**: Where Pane will fit Pane elements closely, if `CompactPaneLength` is not specified
+- **`CompactOverley`**: Pane's dimensions can be specified using `CompactPaneLength` and `OpenPaneLength`
+
+#### Icons
+Icons can be referenced by their `Symbol` name <sup>[ref](https://docs.microsoft.com/en-us/windows/uwp/design/style/segoe-ui-symbol-font#using-the-icons)</ref>
+```xaml
+<SymbolIcon Symbol="GlobalNavigationButton"/>
+```
+The icon can also be referenced as a `FontIcon`, either by specifying its typeface (Segoe MDL2 Assets) or by using the `SymbolThemeFontFamily` static resource.
+```xaml
+<FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE700;"/>
+```
+```xaml
+<FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xE770;"/>
+```
+
+#### Multi-page navigation
+Navigatin between various XAML pages can be done by using `Frame.Navigate` within event handlers.
+
+### Input controls
+#### CheckBox
+

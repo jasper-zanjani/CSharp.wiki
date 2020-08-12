@@ -8,9 +8,13 @@
 ### [GUI](GUI)
 - [ UWP ](UWP)
 - [XAML](XAML)
+- [Colors](Colors)
 ### [ XAML ](XAML)
-- [Grid](Grid)<sup>[?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid?view=netcore-3.1)</sup>
-  - [ColumnSpan](Grid#columnspan)<sup>[?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid.columnspan?view=netcore-3.1)</sup>
-  - [Column](Grid)<sup>[?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid.column?view=netcore-3.1)</sup>
-  - [Row](Grid)<sup>[?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid.row?view=netcore-3.1)</sup>
-
+- [Markup extensions](Markup-extensions)
+- [RelativePanel](XAML#relativepanel) [?](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.relativepanel?view=winrt-19041)
+- [StackPanel](XAML#stackpanel) [?](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.stackpanel?view=winrt-19041)
+- [Page](Page) [?](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.page?view=winrt-19041)
+- [Grid](Grid) [?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid?view=netcore-3.1)
+  - [ColumnSpan](Grid#columnspan) [?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid.columnspan?view=netcore-3.1)
+  - [Column](Grid) [?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid.column?view=netcore-3.1)
+  - [Row](Grid) [?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid.row?view=netcore-3.1)

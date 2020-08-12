@@ -6,3 +6,6 @@ UWP apps **adaptively** adjust UI elements to fit all Windows 10 devices.  The *
 
 Interesting new applications are not being developed on UWP, which does not bode well for the future of Windows as a consumer desktop computer platform.
 <sup>[Microsoft Docs](https://mspoweruser.com/uwp-is-dead-because-windows-apps-are-dead/ "mspoweruser.com: \"UWP is dead because Windows apps are dead\"")</sup>
+
+#### Frame
+`Frame` objects
