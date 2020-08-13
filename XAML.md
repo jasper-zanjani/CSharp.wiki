@@ -1,15 +1,18 @@
 :point_right: [XAML overview in WPF](https://docs.microsoft.com/en-us/dotnet/desktop-wpf/fundamentals/xaml)
 :point_right: [XAML syntax guide](https://docs.microsoft.com/en-us/windows/uwp/xaml-platform/xaml-syntax-guide "XAML syntax guide")
 
-XAML is a declarative markup language used to create UIs for .NET core apps.
+XAML is a declarative markup language used to create UIs for .NET Core apps.
 The logic of the app is separated in **code-behind** files that are joined to the markup through partial class definitions.
 In Visual Studio this is emphasized by the fact that the code-behind file is literally presented as a child node of the XAML document.
 
+Every XAML **element** maps to a C# **class**, and every XAML **attribute** maps to a class **property** or an **event**.
+
 There are several syntaxes available for use, that correspond to various methods of declaring objects:
 <sup>[ref](https://docs.microsoft.com/en-us/windows/uwp/xaml-platform/xaml-syntax-guide "XAML syntax guide')</sup>
-- [Object element syntax](#object-element-syntax): `<objectName></objectName>`
-- [Attribute syntax](#attribute-syntax): indirect
-- [Property element syntax](#property-element-syntax): `<objectName.property></objectName.property>`
+- [Object element syntax](#object-element-syntax)
+- [Attribute syntax](#attribute-syntax)
+- [Property element syntax](#property-element-syntax)
+- [Content syntax](#content-syntax)
 - Using a [ markup extension ](Markup-extension)
 
 #### Object element syntax
@@ -25,6 +28,19 @@ If the object does not contain other objects, it can be declared with a self-clo
 </StackPanel>
 ```
 #### Attribute syntax
+#### Content syntax
+**Content syntax**, also known as content property syntax, describes how direct content, that is, 
+child elements added within an enclosing element, are assigned to a particular property of the 
+containing element. 
+
+This depends on the XAML processor finding the `ContentProperty` within the class 
+associated with the containing element.
+```csharp
+[ContentProperty(Name="Content")] public class ContentControl { ... }
+```
+
+This is how direct content for elements like Button, TextBlock, and StackPanel can be assigned to
+properties like Content, Text, and Children respectively.
 #### Property element syntax
 Complex properties use property element syntax to declare element properties using dot notation:
 ```xaml

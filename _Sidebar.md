@@ -7,17 +7,21 @@
 - [NuGet](NuGet)
 ### [GUI](GUI)
 - [ UWP ](UWP)
+- [WPF](WPF)
 - [XAML](XAML)
 - [Colors](Colors)
 ### [ XAML ](XAML)
 - [Markup extensions](Markup-extensions)
 - [Namespaces](Namespaces)
-- [RelativePanel](RelativePanel) [?](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.relativepanel?view=winrt-19041)
 - [Resource dictionaries](Resource-dictionaries)
 - [SplitView](SplitView)
-- [StackPanel](XAML#stackpanel) [?](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.stackpanel?view=winrt-19041)
 - [Page](Page) [?](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.page?view=winrt-19041)
+#### Layout panels
 - [Grid](Grid) [?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid?view=netcore-3.1)
   - [ColumnSpan](Grid#columnspan) [?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid.columnspan?view=netcore-3.1)
   - [Column](Grid) [?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid.column?view=netcore-3.1)
   - [Row](Grid) [?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid.row?view=netcore-3.1)
+- [StackPanel](XAML#stackpanel) [?](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.stackpanel?view=winrt-19041)
+- [RelativePanel](RelativePanel) [?](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.relativepanel?view=winrt-19041)
+- VariableSizedWrapGrid
+- Canvas
