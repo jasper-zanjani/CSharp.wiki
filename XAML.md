@@ -5,7 +5,7 @@ XAML is a declarative markup language used to create UIs for .NET Core apps.
 The logic of the app is separated in **code-behind** files that are joined to the markup through partial class definitions.
 In Visual Studio this is emphasized by the fact that the code-behind file is literally presented as a child node of the XAML document.
 
-Every XAML **element** maps to a C# **class**, and every XAML **attribute** maps to a class **property** or an **event**.
+Every XAML **element** maps to a C# **class**, and every XAML **attribute** maps to a class **property** or an [ **event** ](Events).
 
 There are several syntaxes available for use, that correspond to various methods of declaring objects:
 <sup>[ref](https://docs.microsoft.com/en-us/windows/uwp/xaml-platform/xaml-syntax-guide "XAML syntax guide')</sup>

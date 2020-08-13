@@ -11,18 +11,24 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml
 ```
 
 #### x
-`xmlns:x` maps a separate XAML namespace for XAML-defined **language elements** to the `x:` prefix`
-- `x:Key` sets a unique key for each resource in a **ResourceDictionary**
-- `x:Class` specifies the CLR namespace and class name for the class that provides code-behind for a XAML page.
-
-The [ `x:Class` ](https://docs.microsoft.com/en-us/dotnet/desktop-wpf/xaml-services/xclass-directive) directive configures XAML markup compilation to join partial classes between markup and code-behind.
-In this example it can be seen how it refers to the `MainPage` class within the `Project` namespace.
+`xmlns:x` maps a separate XAML namespace for XAML-defined **language elements** to the `x:` prefix:
+- **x:Name** uniquely identified object elements for access to the object from code-behind 
+:point_right: 
+[x:Name attribute](https://docs.microsoft.com/en-us/windows/uwp/xaml-platform/x-name-attribute "x:Name attribute")
+- **x:Key** sets a unique key for each resource in a **ResourceDictionary** 
+:point_right: 
+[x:Key attribute](https://docs.microsoft.com/en-us/windows/uwp/xaml-platform/x-key-attribute "x:Key attribute")
+- **x:Class** specifies the CLR namespace and class name for the class that provides code-behind 
+for a XAML page. The x:Class directive configures XAML markup compilation to join partial classes 
+between markup and code-behind. In this example it can be seen how it refers to the `MainPage` 
+class within the `Project` namespace.  :point_right: 
+[x:Class directive](https://docs.microsoft.com/en-us/windows/uwp/xaml-platform/x-key-attribute)
 
 **Language elements** are commonly used features necessary for Windows Runtime apps.
 For example, to join any code-behind to a XAML file through a partial class, you must name that class as the `x:Class` attribute in the root element of the XAML file.
 
 ```csharp
-# C#  
+// C#  
 namespace Project
 {
   public sealed partial class MainPage : Page
