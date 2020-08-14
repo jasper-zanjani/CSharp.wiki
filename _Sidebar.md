@@ -1,6 +1,7 @@
 [70-483](70-483)
 ### [C#](Home)
 - [Interfaces](Interface)
+- [Newline style](Style)
 - [System.Threading](System.Threading)
 - [System.Threading.Tasks](System.Threading.Tasks)
 ### [.NET](dotnet)
