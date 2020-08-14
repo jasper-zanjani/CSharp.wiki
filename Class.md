@@ -35,10 +35,10 @@ public string Name
 C# **constructors** are methods with the same name as the enclosing class. Be mindful **not** to specify
 a return data type, not even `void`
 
-Effect | Cause
+Cause | Effect
 :--- | :---
-:thumbsdown: | <pre>class BaseClass&#10;{&#10;  private void BaseClass { }&#10;}</pre>
-:thumbsup: | <pre>class BaseClass&#10;{&#10;  private BaseClass { }&#10;}</pre>
+<div class="highlight highlight-source-cs"><pre><span class="pl-k">class</span> <span class="pl-en">BaseClass</span>&#10;{&#10;  <span class="pl-k"private void</span> <span class="pl-en">BaseClass</span> { }&#10;}</pre></div> | :thumbsdown:
+<pre>class BaseClass&#10;{&#10;  private BaseClass { }&#10;}</pre> | :thumbsup:
 
 ```cs
 class BaseClass
