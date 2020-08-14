@@ -2,12 +2,11 @@
 
 # C#
 TOLEARN:
-- What are the files created in projects, like csproj, etc?
-- What are the most common C# snippets supported by the VS Code plugin? (possibly [here](https://docs.microsoft.com/en-us/visualstudio/ide/visual-csharp-code-snippets?view=vs-2019))
-  - How to add snippets in vim?
-- What do some of the vocabulary used by C# mean? "accessor", "backing field"
-- Where to learn more about C# concepts like **interface**?
-
+- [ ] What are the files created in projects, like csproj, etc?
+- [ ] What are the most common C# snippets supported by the VS Code plugin? (possibly [here](https://docs.microsoft.com/en-us/visualstudio/ide/visual-csharp-code-snippets?view=vs-2019))
+  - [ ] How to add snippets in vim?
+- [ ] What do some of the vocabulary used by C# mean? "accessor", "backing field"
+- [x] Where to learn more about C# concepts like **interface**?
 
 Hello World program illustrating the basic structural template
 ```c#
@@ -31,17 +30,12 @@ namespace HelloWorld {
     public static void Main () {
       doit();
       doit(); 
-} } }
+    } 
+  } 
+}
 ```
 
-Formatted strings
-```c#
-string word1 = "dreary";
-string word2 = "weary";
-
-Console.WriteLine($"Once upon a midnight {0}," word1);
-Console.WriteLine($"While I pondered weak and {word2}");
-```
+#### Class
 Object-oriented programming <sup>[ref](https://channel9.msdn.com/Series/CSharp-Fundamentals-for-Absolute-Beginners/Understanding-Classes)</sup>
 ```c#
 namespace SimpleClasses {
@@ -62,12 +56,69 @@ namespace SimpleClasses {
   }
 }
 ```
-A more fully-featured way of setting class properties uses the `propfull` snippet
-```c#
-private int myVar;
-public int MyProperty {
-  get { return myVar; }
-  set { myVar = value; }
+Classes can only inherit from a single parent class - the parent class is indicated after the `:`
+symbol (see [interfaces](Interface)).
+```csharp
+public partial class Dog
+{
+  private void Foo() { }
+  internal void Bar() { }
+}
+class Poodle : Dog { }
+```
+There is a shorthand method to declare **automatic properties** (using the snippet "prop"):
+```csharp
+string Name { get; set; }
+```
+The full implementation, using a private **backing variable** (and reproduced by the snippet "fullprop"):
+```csharp
+private string _name:
+public string Name
+{
+  get { return _name; }
+  set { _name = value; }
 }
 ```
-Setting UI elements in XAML can be much less verbose than equivalent C#.
+Classes can be declared with various keywords that affect the compiler's behavior.
+These are intended to prevent what would be runtime errors by turning them into compile-time errors,
+improving code quality.
+- `static` prevents instantiation
+- `abstract` indicates the class is to be completed in a derived class. Every method marked as
+abstract has to be implemented in the derived class, and the class has to be marked with 
+`abstract` as well.
+- `sealed` prevents inheritance
+- `partial` allows the same class to be defined across multiple files
+
+`struct` is a **value type** used to represent a single value, and is considered less extensible
+than `class`. 
+
+#### Methods
+The **method signature** consists of the method name and the type and kind of each of its formal
+parameters, not including the return type. Conventionally, method names in C# are camel-case. 
+**Overloading** a method is possible by defining a second method with the same name but a different
+number of parameters.
+```
+public void SetName(string name)
+{
+}
+public void SetName(sring name, int number)
+{
+}
+```
+#### Strings
+Formatted strings
+```c#
+string word1 = "dreary";
+string word2 = "weary";
+
+Console.WriteLine($"Once upon a midnight {0}," word1);
+Console.WriteLine($"While I pondered weak and {word2}");
+```
+#### Generics
+**Generics** make it possible to define strongly-typed collections
+```csharp
+var list = new List<int>();
+list.Add(1);
+list.Add(2);
+list.Add("three"); // error
+```

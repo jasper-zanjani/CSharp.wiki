@@ -1,4 +1,5 @@
-Interfaces in C# contain only abstract methods and properties, but no fields, used in C# because
+Interfaces describe a group of related functions that can belong to any class or struct.
+They contain only abstract methods and properties, but no fields,  and are used in C# because
 the language does not support multiple inheritance.  Interfaces are conventionally named beginning 
 with the capital `I`.
 ```csharp
@@ -31,3 +32,4 @@ class Program
   }
 }
 ```
+
