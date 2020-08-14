@@ -2,6 +2,8 @@
 ### [C#](Home)
 - [Interfaces](Interface)
 - [Newline style](Style)
+- [Classes](Class)
+- [Errors](Error)
 - [System.Threading](System.Threading)
 - [System.Threading.Tasks](System.Threading.Tasks)
 ### [.NET](dotnet)
