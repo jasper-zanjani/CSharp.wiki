@@ -8,7 +8,8 @@ musicians[0] = new Musician{Name="Robert", Instrument="Guitar"}
 musicians[1] = new Musician{Name="Sarah", Instrument="Keyboard"}
 ```
 
-C# **List**s are also strongly-typed but declared using the [Generic](Generic) structure.
+C# **List**s are also strongly-typed but declared using the [Generic](Generic) structure 
+(System.Collections.Generic).
 ```csharp
 List<Musician> musicians = new List<Musician>();
 musicians.Add( new Musician({Name="Robert", Instrument="Guitar"} );

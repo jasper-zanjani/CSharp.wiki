@@ -18,6 +18,7 @@ public async Task<int> AdditionAsync()
   return await a + await b;
 }
 ```
+
 Return types used for async include:
 - `Task`
 - `Task<T>`
@@ -25,3 +26,18 @@ Return types used for async include:
 
 Async does not create new threads by default, so it is only suitable for UI and IO-bound methods, not 
 CPU-bound methods.
+
+Here async is used to return an enumerable collection of `Customer` objects from the fil IO system.
+```cs
+public class CustomerDataProvider
+{
+  private static readonly string _customersFileName = "customers.json";
+  private static readonly StorageFolder _localFolder = ApplicationData.Current.LocalFolder;
+  public async Task<IEnumerable<Customer>> LoadCustomersAsync()
+  {
+    var storageFile = await _localFolder.TryGetItemAsync(_customersFileName) as StorageFile;
+    List<Customer> customerList = null;
+    // ...
+  }
+}
+```

@@ -1,4 +1,0 @@
-#### Thread
-#### ThreadLocal
-#### ThreadStart
-#### ParameterizedThreadStart

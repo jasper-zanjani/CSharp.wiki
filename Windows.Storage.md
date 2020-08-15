@@ -1,0 +1,27 @@
+- [System.Threading](https://docs.microsoft.com/en-us/dotnet/api/system.threading?view=netcore-3.1)
+  - [Thread](https://docs.microsoft.com/en-us/dotnet/api/system.threading.thread?view=netcore-3.1)
+  - ThreadLocal
+  - ThreadStart
+  - ParameterizedThreadStart
+- [System.Threading.Tasks](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks?view=dotnet-plat-ext-3.1)
+  - [ Task.Parallel ](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.parallel?view=netcore-3.1)
+    - [ Parallel.Invoke ](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.parallel.invoke?view=netcore-3.1)
+`Invoke()` method accepts `Action` delegates and creates a `Task` for each of them.
+```csharp
+static void Task1() {
+  Thread.Sleep(1000);
+}
+static void Task2() {
+  Thread.Sleep(2000);
+}
+static void Main(string[] args) {
+  Parallel.Invoke(() => Task1(), () => Task2());
+  Console.WriteLine("Finished processing.")
+  Console.ReadKey();
+}
+```
+    - [ Parallel.ForEach ](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.parallel.foreach?view=netcore-3.1)
+    - [ Parallel.For ](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.parallel.for?view=netcore-3.1)
+
+- [StorageFolder](https://docs.microsoft.com/en-us/uwp/api/windows.storage.storagefolder?view=winrt-19041)
+  - [TryGetItemAsync ](https://docs.microsoft.com/en-us/uwp/api/windows.storage.storagefolder.trygetitemasync?view=winrt-19041)
