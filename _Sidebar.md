@@ -18,6 +18,7 @@
 - [WPF](WPF)
 - [XAML](XAML)
 - [Colors](Colors)
+- [Events](Events)
 ### [ XAML ](XAML)
 - [Markup extensions](Markup-extensions)
 - [Namespaces](Namespaces)
