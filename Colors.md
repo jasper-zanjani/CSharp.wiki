@@ -20,11 +20,11 @@ Using the `ThemeResource` resource dictionary, you can use several colors tied t
 #### Dark theme
 Base&#10;Chrome | Alt&#10;List
 :--- | :---
-![](img/dark-base.png) | ![](dark-alt.png)
-![](img/dark-chrome.png) | ![](dark-list.png)
+![](img/dark-base.png) | ![](img/dark-alt.png)
+![](img/dark-chrome.png) | ![](img/dark-list.png)
 
 #### Light theme
 Base&#10;Chrome | Alt&#10;List
 :--- | :---
-![](img/light-base.png) | ![](light-alt.png)
-![](img/light-chrome.png) | ![](light-list.png)
+![](img/light-base.png) | ![](img/light-alt.png)
+![](img/light-chrome.png) | ![](img/light-list.png)
