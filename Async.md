@@ -27,7 +27,8 @@ Return types used for async include:
 Async does not create new threads by default, so it is only suitable for UI and IO-bound methods, not 
 CPU-bound methods.
 
-Here async is used to return an enumerable collection of `Customer` objects from the fil IO system.
+Here async is used to return an enumerable collection of `Customer` objects from the 
+[file IO system](API#windowsstorage).
 ```cs
 public class CustomerDataProvider
 {

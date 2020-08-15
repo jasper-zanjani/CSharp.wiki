@@ -16,7 +16,7 @@
     <ResourceDictionary Source="ResourceDictionaries/ButtonDictionary.xaml"/>
   </Application.Resources>
 ```
-Buttons will now be able to be styled using a markup extension
+Buttons will now be able to be styled using a [ markup extension ](Markup-extensions)
 ```xaml
 <Button Style="{StaticResource SubmitButton}" Content="Submit"/>
 ```

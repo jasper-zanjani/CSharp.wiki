@@ -1,5 +1,5 @@
-:point_right: [XAML overview in WPF](https://docs.microsoft.com/en-us/dotnet/desktop-wpf/fundamentals/xaml)
-:point_right: [XAML syntax guide](https://docs.microsoft.com/en-us/windows/uwp/xaml-platform/xaml-syntax-guide "XAML syntax guide")
+- :point_right: [XAML overview in WPF](https://docs.microsoft.com/en-us/dotnet/desktop-wpf/fundamentals/xaml)</li>
+- :point_right: [XAML syntax guide](https://docs.microsoft.com/en-us/windows/uwp/xaml-platform/xaml-syntax-guide "XAML syntax guide")</li>
 
 XAML is a declarative markup language used to create UIs for .NET Core apps.
 The logic of the app is separated in **code-behind** files that are joined to the markup through partial class definitions.

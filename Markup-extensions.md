@@ -1,5 +1,6 @@
-**Markup extensions** are placed between curly braces `{` and `}` and create a reference to a [ **ResourceDictionary** ](Resource-dictionaries).
-They can be used to unify styling across an application.
+**Markup extensions** are placed between curly braces `{` and `}` and create a reference to a 
+[ **ResourceDictionary** ](Resource-dictionaries).  They can be used to unify styling across an 
+application.
 
 The most common markup extensions are:
 - `StaticResource` refers to resources defined in [ resource dictionaries ](Resource-dictionaries)

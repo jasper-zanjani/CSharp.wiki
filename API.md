@@ -1,3 +1,5 @@
+#### [Newtonsoft.Json](https://www.newtonsoft.com/json/help/html/N_Newtonsoft_Json.htm)
+- [ JsonConvert ](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonConvert.htm)
 #### [System.Threading](https://docs.microsoft.com/en-us/dotnet/api/system.threading?view=netcore-3.1)
 - [Thread](https://docs.microsoft.com/en-us/dotnet/api/system.threading.thread?view=netcore-3.1)
 - ThreadLocal
@@ -22,6 +24,14 @@ static void Main(string[] args) {
 ```
   - [ Parallel.ForEach ](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.parallel.foreach?view=netcore-3.1)
   - [ Parallel.For ](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.parallel.for?view=netcore-3.1)
+#### [Windows.Foundation](https://docs.microsoft.com/en-us/uwp/api/windows.foundation?view=winrt-19041)
+- IAsyncOperation
+  - StorageFolder
+    - CreateFileAsync
+    - TryGetItemAsync
+  - StorageFile
+    - OpenAsync
 #### [Windows.Storage](https://docs.microsoft.com/en-us/uwp/api/windows.storage?view=winrt-19041)
 - [StorageFolder](https://docs.microsoft.com/en-us/uwp/api/windows.storage.storagefolder?view=winrt-19041)
   - [TryGetItemAsync ](https://docs.microsoft.com/en-us/uwp/api/windows.storage.storagefolder.trygetitemasync?view=winrt-19041)
+- [ApplicationData](https://docs.microsoft.com/en-us/uwp/api/windows.storage.applicationdata?view=winrt-19041)
