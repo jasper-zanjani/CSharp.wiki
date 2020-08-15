@@ -7,6 +7,10 @@ In Visual Studio this is emphasized by the fact that the code-behind file is lit
 
 Every XAML **element** maps to a C# **class**, and every XAML **attribute** maps to a class **property** or an [ **event** ](Events).
 
+The root element (of which there must be only one in order to be a valid XAML file) contains attributes 
+that define the XAML [ namespaces ](Namespaces) for the program that will be parsing the XAML file, or a 
+[ **namescope** ](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/wpf-xaml-namescopes).
+
 There are several syntaxes available for use, that correspond to various methods of declaring objects:
 <sup>[ref](https://docs.microsoft.com/en-us/windows/uwp/xaml-platform/xaml-syntax-guide "XAML syntax guide')</sup>
 - [Object element syntax](#object-element-syntax)
@@ -63,24 +67,6 @@ The Visual Studio XAML parser will intelligently fill in **default properties**.
   </Button.Content>
 </Button>
 ```
-#### Type converters
-**Type converters** can convert string representations of attribute values to property elements.
-For example, a type converter is what is used with the XAML declaration `HorizontalAlignment="Left"`, which is mapped to a specific enumeration within the **Windows.UI.XAML** namespace.
-<sup>[ref](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/typeconverters-and-xaml "TypeConverters and XAML")</sup>
-```xaml
-<Button Margin="10,20,10,30" Content="Click me"/>
-```
-Equivalent to:
-```xaml
-<Button Content="Click me">
-  <Button.Margin>
-    <Thickness Left="10" Top="20" Right="10" Bottom="30"/>
-  </Button.Margin>
-</Button>
-```
-The root element (of which there must be only one in order to be a valid XAML file) contains attributes that define the XAML [ namespaces ](Namespaces) for the program that will be parsing the XAML file, or a [ **namescope** ](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/wpf-xaml-namescopes).
-
-The **`x:` prefix** is used to map the XAML namespace in various **programming constructs**:
 
 #### StackPanel
 StackPanels can have an `Orientation` attribute set to `Horizontal` or `Vertical`, which allows child elements to be arrayed intuitively.

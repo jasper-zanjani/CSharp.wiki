@@ -35,3 +35,10 @@ static void Main(string[] args) {
 - [StorageFolder](https://docs.microsoft.com/en-us/uwp/api/windows.storage.storagefolder?view=winrt-19041)
   - [TryGetItemAsync ](https://docs.microsoft.com/en-us/uwp/api/windows.storage.storagefolder.trygetitemasync?view=winrt-19041)
 - [ApplicationData](https://docs.microsoft.com/en-us/uwp/api/windows.storage.applicationdata?view=winrt-19041)
+#### [Windows.UI.ViewManagement](https://docs.microsoft.com/en-us/uwp/api/windows.ui.viewmanagement?view=winrt-19041)
+- [ApplicationView](https://docs.microsoft.com/en-us/uwp/api/windows.ui.viewmanagement.applicationview?view=winrt-19041)
+  - [PreferredLaunchViewSize](https://docs.microsoft.com/en-us/uwp/api/windows.ui.viewmanagement.applicationview.preferredlaunchviewsize?view=winrt-19041#Windows_UI_ViewManagement_ApplicationView_PreferredLaunchViewSize) 
+Gets or sets the size that the app launches with when the ApplicationView.PreferredLaunchWindowingMode 
+property is set to PreferredLaunchViewSize, except in cases where the system manages the window size directly.
+  - [PreferredLaunchWindowingMode](https://docs.microsoft.com/en-us/uwp/api/windows.ui.viewmanagement.applicationview.preferredlaunchwindowingmode?view=winrt-19041#Windows_UI_ViewManagement_ApplicationView_PreferredLaunchWindowingMode)
+Gets or sets a value that indicates the windowing mode the app launches with.

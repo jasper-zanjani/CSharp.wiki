@@ -6,6 +6,13 @@ TOLEARN:
 - [ ] What are the most common C# snippets supported by the VS Code plugin? (possibly [here](https://docs.microsoft.com/en-us/visualstudio/ide/visual-csharp-code-snippets?view=vs-2019))
   - [ ] How to add snippets in vim?
 - [ ] What do some of the vocabulary used by C# mean? "accessor", "backing field"
+- [ ] What is the syntax where an object is passed to a constructor?
+```cs
+var btn = new Button
+{
+  Margin = new Thickness(10, 20, 10, 30);
+};
+```
 - [x] Where to learn more about C# concepts like **interface**?
 
 Hello World program illustrating the basic structural template
