@@ -2,6 +2,7 @@
 
 Windows 10 themes ([ "Light" ](#light-theme), [ "Dark" ](#dark-theme), and "HighContrast" can be specified as a property of the 
 Application element:
+
 <sub>App.xaml</sub>
 ```xaml
 RequestedTheme="Light"
