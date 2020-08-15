@@ -24,6 +24,7 @@
 - [Resource dictionaries](Resource-dictionaries)
 - [SplitView](SplitView)
 - [Page](Page) [?](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.page?view=winrt-19041)
+- [Type conversion](Type-conversion)
 #### Layout panels
 - [Grid](Grid) [?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid?view=netcore-3.1)
   - [ColumnSpan](Grid#columnspan) [?](https://docs.microsoft.com/en-us/dotnet/api/system.windows.controls.grid.columnspan?view=netcore-3.1)
