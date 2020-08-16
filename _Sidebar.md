@@ -20,6 +20,7 @@
 - [Colors](Colors)
 - [Events](Events)
 ### [ XAML ](XAML)
+- [Dependency properties](Dependency-property)
 - [Markup extensions](Markup-extensions)
 - [Namespaces](Namespaces)
 - [Resource dictionaries](Resource-dictionaries)

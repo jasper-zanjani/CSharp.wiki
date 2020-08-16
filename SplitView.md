@@ -1,3 +1,4 @@
+:point_right: [SplitView](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.splitview?view=winrt-19041)
 SplitView can be used to implement hamburger-style navigation.
 SplitView has two attributes into which controls can be placed, `Pane` and `Content`. Pane is not displayed by default.
 However, by setting the SplitView instance's `IsPaneOpen` attribute to True it can be displayed.

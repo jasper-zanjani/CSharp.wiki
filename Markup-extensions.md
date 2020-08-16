@@ -5,7 +5,7 @@ application.
 The most common markup extensions are:
 - `StaticResource` refers to resources defined in [ resource dictionaries ](Resource-dictionaries)
 - `ThemeResource` for Windows native themeing :point_right: [Colors](Colors)
-- `Binding` for data binding expressions
+- `Binding` for data binding expressions, which require the bound property to be a [dependency property](Dependency-property)
 
 Here, the background of the grid is bound to a color from the Windows-native theming
 and the TextBlock's Foreground property is bound to a color defined in a resource dictionary
