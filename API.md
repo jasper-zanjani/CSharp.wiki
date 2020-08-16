@@ -1,3 +1,11 @@
+- [Newtonsoft.Json](#newtonsoftjson)
+- [System.Threading](#systemthreading)
+- [System.Threading.Tasks](#systemthreadingtasks)
+- [Windows.Foundation](#windowsfoundation)
+- [Windows.Storage](#windowsstorage)
+- [Windows.UI.ViewManagement](#windowsuiviewmanagement)
+- [Windows.UI.Xaml.Markup](#windowsuixamlmarkup)
+
 #### [Newtonsoft.Json](https://www.newtonsoft.com/json/help/html/N_Newtonsoft_Json.htm)
 - [ JsonConvert ](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonConvert.htm)
 #### [System.Threading](https://docs.microsoft.com/en-us/dotnet/api/system.threading?view=netcore-3.1)
@@ -42,3 +50,16 @@ Gets or sets the size that the app launches with when the ApplicationView.Prefer
 property is set to PreferredLaunchViewSize, except in cases where the system manages the window size directly.
   - [PreferredLaunchWindowingMode](https://docs.microsoft.com/en-us/uwp/api/windows.ui.viewmanagement.applicationview.preferredlaunchwindowingmode?view=winrt-19041#Windows_UI_ViewManagement_ApplicationView_PreferredLaunchWindowingMode)
 Gets or sets a value that indicates the windowing mode the app launches with.
+#### [Windows.UI.Xaml.Markup](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.markup?view=winrt-19041)
+- [ContentPropertyAttribute](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.markup.contentpropertyattribute?view=winrt-19041)
+Indicates which property of a type is the XAML content property.
+```cs
+[ContentProperty(Name = nameof(Customer))]
+public sealed partial class CustomerDetailControl : UserControl
+{
+  public CustomerDetailControl()
+  {
+    this.InitializeComponent();
+  }
+}
+```

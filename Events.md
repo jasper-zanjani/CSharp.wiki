@@ -6,9 +6,10 @@ Event handlers are specified by the method name
 <Button x:Name="showUpdatesButton"
   Click="ShowUpdatesButton_Click"/>
 ```
-Two values are available as input for each handler invocation
-- **Sender**, a reference to the object where the handler is attached
-- Event data of the `RoutedEventArgs` type, generally appearing as `e`
+The method signature for every event handler includes two parameters:
+- **`sender`** of type `Object`, a reference to the object to which the handler is attached
+- **`e`** event data of various types, typically ending in "Event Args" 
+(i.e. RoutedEventArgs, SelectionChangedEventArgs, TextChangedEventArgs, DependencyPropertyChangedEventArgs, etc.)
 
 #### PropertyChangedEventHandler
 This event handler is implemented by the INotifyPropertyChanged interface, which is used
