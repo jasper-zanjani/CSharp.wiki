@@ -3,6 +3,7 @@
 - [Accessor](Accessor)
 - [Async](Async)
 - [Classes](Class)
+- [Delegate](Delegate)
 - [Errors](Error)
 - [Interfaces](Interface)
 - [Lambda](Lambda)

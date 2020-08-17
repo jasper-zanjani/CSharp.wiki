@@ -72,6 +72,16 @@ abstract has to be implemented in the derived class, and the class has to be mar
 - `sealed` prevents inheritance
 - `partial` allows the same class to be defined across multiple files
 
+#### Access modifiers
+:point_right: [Access modifiers](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers)
+
+- `public`
+- `private`
+- `protected`
+- `internal`
+- `protected internal`
+- `private internal`
+
 #### Base
 The `base` keyword is used to access members of the base class from within a derived class. It is
 permitted only in a constructor, an instance method, or an instance property **accessor**. It is
