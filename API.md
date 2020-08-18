@@ -8,8 +8,18 @@
 
 #### [Newtonsoft.Json](https://www.newtonsoft.com/json/help/html/N_Newtonsoft_Json.htm)
 - [ JsonConvert ](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonConvert.htm)
+
+#### [System.Random](https://docs.microsoft.com/en-us/dotnet/api/system.random?view=netcore-3.1)
+```cs
+Random randint = new Random();
+int value = randint.Next(3, 9);
+```
 #### [System.Threading](https://docs.microsoft.com/en-us/dotnet/api/system.threading?view=netcore-3.1)
 - [Thread](https://docs.microsoft.com/en-us/dotnet/api/system.threading.thread?view=netcore-3.1)
+  - Sleep
+```cs
+System.Threading.Thread.Sleep(1000);
+```
 - ThreadLocal
 - ThreadStart
 - ParameterizedThreadStart

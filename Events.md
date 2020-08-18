@@ -1,13 +1,22 @@
 :point_right: [Events and routed events overview](https://docs.microsoft.com/en-us/windows/uwp/xaml-platform/events-and-routed-events-overview)
 
 Events signal the occurrence of an action or notification. 
-They are **raised** or **fired** by the **publisher** and received by the **subscriber**, 
-or **event handler**.  
-They represent an abstraction of the [ **delegate** ](Delegate)
+They are **raised** or **fired** (invoked) by the **publisher** and received by the **event handler** or **subscriber**. 
+They represent a syntactic sugar over the [ **delegate** ](Delegate) structure, 
+which is used as the pipeline to connect publisher and handler.
 
-**Event firing** refers to the invocation of a named event handler.
+While a delegate can be defined within a namespace, an event object itself cannot be defined
+directly inside a namespace, but must belong to a class.
+```cs
+namespace Project
+{
+  // This produces compiler error CS0116
 
-But **event wiring** refers to the process of adding subscribers to an event.
+  public event EventHandler EventDetected;
+}
+```
+
+**Event wiring** refers to the process of adding subscribers to an event.
 In implementation, this involves adding the subscribers to the invocation list of the 
 delegate that is used to tie the event to event handler.
 
@@ -22,6 +31,10 @@ also exists which is a subtype of `delegate`
 public delegate void WorkPerformedHandler(int hours, WorkType workType);
 public event WorkPerformedHandler WorkPerformed;
 ```
+#### Event firing
+1. Code body **raises event** by **calling event publisher**.
+2. Publisher calls event, passing sender object and `EventArgs`
+3. Event definition itself uses the handler as data type
 
 #### Example
 A delegate is defined, which determines the signature of the event handler: <sup>[ref](https://www.youtube.com/watch?v=jQgwEsJISy0)</sup>
@@ -86,8 +99,15 @@ namespace WiredBrainCoffee.CustomersApp.Model
       PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
   }
-
 }
 ```
+### Examples
+#### Starships
+In [ this example ](https://github.com/jasper-zanjani/CSharp/commit/ff3fde8e44b9aa80f5a6efd459bcf5d68d2d02df)
+, adapted from a Pluralsight course, the `OnMissionAccomplished` and `OnMissionStatusReport` 
+event handlers send two different types of events, respectively: `MissionStatusReport` 
+and `MissionAccomplished`. Even though both of these events are `EventHandler` types,
+they are actually events.
+
 
 
