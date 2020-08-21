@@ -15,6 +15,7 @@
 - [NuGet](NuGet)
 #### [API](API)
 - [Newtonsoft.Json](API#newtonsoftjson)
+- [System.Random](API#systemrandom)
 - [System.Threading](API#systemthreading)
 - [System.Threading.Tasks](API#systemthreadingtasks)
 - [Windows.Foundation](API#windowsfoundation)
