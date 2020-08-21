@@ -3,7 +3,7 @@
 Events signal the occurrence of an action or notification. 
 They are **raised** or **fired** (invoked) by the **publisher** and received by the **event handler** or **subscriber**. 
 They represent a syntactic sugar over the [ **delegate** ](Delegate) structure, 
-which is used as the pipeline to connect publisher and handler.
+which is used in the background as the pipeline to connect publisher and handler.
 
 The simplest way to **define** an event, using the builtin EventHandler type, is as follows:
 ```cs
@@ -11,7 +11,7 @@ public event EventHandler Occurrence;
 ```
 
 In actuality, EventHandler is itself a wrapper around a delegate, and any delegate can be wrapped
-by the event:
+by the event by the delegate's name as the event's data type:
 ```cs
 public delegate void InformationNeeded(int n, string s);
 
@@ -22,14 +22,15 @@ class Form
 ```
 
 But because the event structure requires an object reference, the simplest implementation for **raising**
-an event is more involved.
-The event must be contained within a class that is instantiated and implemented in an event handler
-that is a method within the same class.
+an event is more involved. This is because the **Main** entry-point for C# programs is static, 
+and not an object instance.
 
-The event is raised within that method after first checking if it is null (abbreviated syntax
-using the [null-conditional member access operator](Operators) is equivalent.
+The event must be defined within a class that is then instantiated.
+The event is implemented in an event handler that is a method within the same class that defines the
+event. After first checking if the event is null (abbreviated syntax
+using the [null-conditional member access operator](Operators) is equivalent) the event object is called.
 
-The event handler is then raised within the class by another method, such as the constructor.
+Here, the event handler is called by the constructor itself.
 ```cs
 namespace SimpleEvent
 {
@@ -93,121 +94,31 @@ namespace SimpleEvent
   }
 }
 ```
-But conventionally, the event handler is not made public, but defined using the 
+Conventionally, however, the event handler is not made public, but defined using the 
 `protected virtual void` method signature.
-
-The simplest is to add a subscriber to the event.
-```cs
-FormEvent += OnFormEvent;
-```
-This will execute the `OnFormEvent` method when FormEvent is triggered.
-
-An event handler method can then instantiate the event:
-```cs
-protected virtual void OnFormHandler(int n, string s)
-{
-  if ( e != null )
-  {
-    e(n,s);
-  }
-}
-```
-And it is this event handler method that is called directly.
-
-While a delegate can be defined within a namespace, an event object itself cannot be defined
-directly inside a namespace, but must belong to a class.
-```cs
-namespace Project
-{
-  // This produces compiler error CS0116
-
-  public event EventHandler EventDetected;
-}
-```
 
 **Event wiring** refers to the process of adding subscribers to an event.
 In implementation, this involves adding the subscribers to the invocation list of the 
 delegate that is used to tie the event to event handler.
-
-By convention, the method signature for every event handler includes two parameters:
-- **`object sender`**  a reference to the object to which the handler is attached
-- **`e`** event data of any of various `EventArgs` types
-(i.e. RoutedEventArgs, SelectionChangedEventArgs, TextChangedEventArgs, DependencyPropertyChangedEventArgs, etc.)
-
-`Delegate` forms the base type of the new `event` type. But an `EventHandler` type 
-also exists which is a subtype of `delegate`. 
-
-
-#### Event firing
-1. Code body **raises event** by **calling event publisher**.
-2. Publisher calls event, passing sender object and `EventArgs`
-3. Event definition itself uses the handler as data type
-
-#### Example
-A delegate is defined, which determines the signature of the event handler: <sup>[ref](https://www.youtube.com/watch?v=jQgwEsJISy0)</sup>
 ```cs
-public delegate void VideoEncodedEventHandler(object sender, EventArgs e);
+Event += EventSubscriber;
 ```
-An event is defined which is based on the delegate:
+
+In actuality, this syntax uses **delegate inference**, where the compiler automatically determines
+the correct delegate to use. The fuller syntax avoiding the use of this feature would be
 ```cs
-public event VideoEncodedEventHandler VideoEncoded;
+Event += new EventHandler(EventSubscriber);
 ```
-By convention, event publishers should be `protected virtual void` and should begin with "On":
+
+The event is then fired by calling it, but this can only occur from **within** the type in which
+it is defined. So it has to be fired from within another of that type's methods.
+
+Anonymous methods and lambdas can also be used after the `+=` operator:
 ```cs
-protected virtual void OnVideoEncoded()
-{
-  if (VideoEncoded != null) VideoEncoded(this, EventArgs.Empty)
-}
-```
-Here, the event is raised within code:
-```cs
-namespace EventsAndDelegates
-{
-  public class VideoEncoder
-  {
-
-    public void Encode (Video video)
-    {
-      Console.WriteLine("Encoding video...");
-      Thread.Sleep(3000);
-      OnVideoEncoded();
-    }
-  }
-}
-```
-In XAML, event handlers are specified by the method name:
-```xaml
-<Button x:Name="showUpdatesButton" Click="ShowUpdatesButton_Click"/>
+Event += (s,e) => Console.WriteLine("Subscribing to event!");
 ```
 
-#### Events
-- [Page](Page)
-  - [Loaded](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.frameworkelement.loaded?view=winrt-19041)
-  - [Unloaded](https://docs.microsoft.com/en-us/uwp/api/windows.ui.xaml.frameworkelement.unloaded?view=winrt-19041)
 
-#### PropertyChangedEventHandler
-This event handler is implemented by the INotifyPropertyChanged interface, which is used
-to publish notifications when properties have changed.
-```cs
-using System.ComponentModel;
-
-namespace WiredBrainCoffee.CustomersApp.Model
-{
-  public class Customer : INotifyPropertyChanged
-  {
-    public string FirstName { get; set; }
-    public string LastName { get; set; }
-    public bool IsDeveloper { get; set; }
-
-    public event **PropertyChangedEventHandler** PropertyChanged;
-
-    private void OnPropertyChanged(string propertyName)
-    {
-      PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-    }
-  }
-}
-```
 ### Examples
 #### Starships
 In [ this example ](https://github.com/jasper-zanjani/CSharp/commit/ff3fde8e44b9aa80f5a6efd459bcf5d68d2d02df)
