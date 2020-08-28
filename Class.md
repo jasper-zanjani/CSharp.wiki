@@ -75,6 +75,12 @@ abstract has to be implemented in the derived class, and the class has to be mar
 #### Access modifiers
 :point_right: [Access modifiers](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers)
 
+- `static` never instantiated
+- `abstract` prevents instantiation because the class is incomplete and must be completed 
+in a derived class
+- `sealed` prevents inheritance
+- `protected` allows only derived classes to access methods
+- `partial` alows the same class to be defined across multiple files
 - `public`
 - `private`
 - `protected`
