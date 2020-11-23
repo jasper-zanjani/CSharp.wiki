@@ -1,3 +1,6 @@
+[CiaN]: # "C# 8.0 in a Nutshell, by Joseph Albahari and Eric Johannsen"
+[CiD]: # "C# in Depth, by Jon Skeet"
+
 Object-oriented programming <sup>[ref](https://channel9.msdn.com/Series/CSharp-Fundamentals-for-Absolute-Beginners/Understanding-Classes)</sup>
 ```c#
 namespace SimpleClasses {
@@ -18,11 +21,22 @@ namespace SimpleClasses {
   }
 }
 ```
-There is a shorthand method to declare **automatic properties** (using the snippet "prop"):
+#### Properties
+A **field** is a variable that is a member of a class or struct. <sup>[CiaN: 89][CiaN]</sup>
+```cs
+class Person
+{
+  string name;
+}
+```
+**Properties** look like fields from the outside, but internally they contain logic. <sup>[99][CiaN]</sup>
+They are declared with `get` and `set` **accessors**.
+
+**Automatic properties** are the most common implementation of a property and were introduced in **C# 3**. <sup>[100][CiaN], [CiD: 76][CiD]</sup>
 ```csharp
 string Name { get; set; }
 ```
-The full implementation, using a private **backing variable** (and reproduced by the snippet "fullprop"):
+The full implementation, using a private **backing variable**:
 ```csharp
 private string _name:
 public string Name
@@ -71,7 +85,6 @@ abstract has to be implemented in the derived class, and the class has to be mar
 `abstract` as well.
 - `sealed` prevents inheritance
 - `partial` allows the same class to be defined across multiple files
-
 #### Access modifiers
 :point_right: [Access modifiers](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers)
 
@@ -81,7 +94,6 @@ abstract has to be implemented in the derived class, and the class has to be mar
 - `internal`
 - `protected internal`
 - `private internal`
-
 #### Base
 The `base` keyword is used to access members of the base class from within a derived class. It is
 permitted only in a constructor, an instance method, or an instance property **accessor**. It is
@@ -100,12 +112,9 @@ public class DerivedClass : BaseClass
   public DerivedClass() : base()
 }
 ```
-
-
 #### Struct
 `struct` is a **value type** used to represent a single value, and is considered less extensible
 than `class`. 
-
 #### Methods
 The **method signature** consists of the method name and the type and kind of each of its formal
 parameters, not including the return type. Conventionally, method names in C# are camel-case. 
